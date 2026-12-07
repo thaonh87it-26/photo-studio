@@ -29,3 +29,10 @@ Chép file `.apk` sang điện thoại Android và mở để cài (cho phép c�
 - Nếu sửa app và đưa lên lại, hãy đổi `const C='tcmg-v1'` trong `sw.js` thành `tcmg-v2` để máy người dùng tải bản mới.
 - Nhập giọng nói phụ thuộc dịch vụ nhận dạng của trình duyệt nên có thể không dùng được khi mất mạng.
 - Khi chạy từ file HTML riêng hoặc APK, nút lưu tải file thẳng về máy, file dự án có đuôi `.tcmg`.
+
+## Đóng gói cho Windows và lỗi "Couldn't find a suitable base image"
+- Lỗi này nghĩa là PWABuilder không đọc được icon vuông PNG từ 512x512 trở lên trong manifest.
+- Dùng bộ icon mới trong gói này (có đủ 48 đến 1024 px, kèm bản 1024 và bản maskable). Hãy **tải lên lại TẤT CẢ file icon-*.png và manifest.json** lên hosting, ghi đè bản cũ.
+- Icon phải là file PNG nguyên bản. Đừng tải về rồi lưu lại bằng ứng dụng khác, vì một số công cụ gắn thêm dữ liệu ẩn vào file PNG làm PWABuilder không đọc được.
+- Kiểm tra: mở `https://<link-của-bạn>/icon-512.png` trên trình duyệt, ảnh phải hiện ra và rộng 512 px. Mở `https://<link-của-bạn>/manifest.json` để xem danh sách icon.
+- GitHub Pages cần khoảng 1 đến 2 phút để cập nhật. Sau đó nhập lại link trên PWABuilder (có thể thêm `?v=2` sau link) để nó đọc lại manifest.
